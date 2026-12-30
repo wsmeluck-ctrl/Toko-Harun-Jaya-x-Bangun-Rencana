@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+*.local
+.vercel
+.DS_Store
+*.tsbuildinfo
+dev.log
+.env
+references/
+.freebuff/
+.env*.local
