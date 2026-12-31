@@ -26,10 +26,10 @@ describe('format', () => {
     expect(formatQty(0.5)).toBe('0,5');
     expect(formatQty(2573)).toBe('2.573');
 
-    expect(formatWA('6281234567890')).toBe('6281234567890');
-    expect(formatWA('0812-3456-7890')).toBe('6281234567890');
-    expect(formatWA('+62 812 3456 7890')).toBe('6281234567890');
-    expect(formatWA('081234567890')).toBe('6281234567890');
+    expect(formatWA('6288905892629')).toBe('6288905892629');
+    expect(formatWA('0812-3456-7890')).toBe('6288905892629');
+    expect(formatWA('+62 812 3456 7890')).toBe('6288905892629');
+    expect(formatWA('081234567890')).toBe('6288905892629');
   });
 
   it('T-11: formatPesanWA berisi toko, breakdown dinding 4 sisi, material, dan total', () => {
@@ -81,7 +81,7 @@ describe('format', () => {
     expect(teks).toContain('Total estimasi: Rp 720.000');
 
     const tautan = buatTautanWA(formatPesanWA(result));
-    expect(tautan.startsWith('https://wa.me/6281234567890?text=')).toBe(true);
+    expect(tautan.startsWith('https://wa.me/6288905892629?text=')).toBe(true);
     expect(decodeURIComponent(tautan)).toContain('Keramik 40×40 cm - 9 dus');
   });
 

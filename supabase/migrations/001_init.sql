@@ -95,5 +95,5 @@ on conflict (id) do nothing;
 
 -- ---------- SEED: store ----------
 insert into public.store (id, name, address, whatsapp, hours, area, maps_url) values
-  ('harun-jaya', 'Toko Harun Jaya', 'Jl. Jatinom KM 1, Klaten, Jawa Tengah', '6281234567890', '08.00–17.00 WIB', 'Klaten dan sekitar', 'https://maps.google.com/?q=Toko+Harun+Jaya+Jatinom+Klaten')
+  ('harun-jaya', 'Toko Harun Jaya', 'Jl. Jatinom KM 1, Klaten, Jawa Tengah', '6288905892629', '08.00–17.00 WIB', 'Klaten dan sekitar', 'https://maps.google.com/?q=Toko+Harun+Jaya+Jatinom+Klaten')
 on conflict (id) do nothing;

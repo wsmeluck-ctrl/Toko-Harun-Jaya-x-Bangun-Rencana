@@ -14,7 +14,7 @@ export function formatQty(n: number): string {
   return angka.format(n);
 }
 
-/** "0812-3456-7890" / "+62 812 3456 7890" / "6281234567890" → "6281234567890" */
+/** "0812-3456-7890" / "+62 812 3456 7890" / "6288905892629" → "6288905892629" */
 export function formatWA(nomor: string): string {
   const digits = nomor.replace(/\D/g, '');
   if (digits.startsWith('62')) return digits;

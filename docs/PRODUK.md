@@ -56,7 +56,7 @@ Landing page berisi kalkulator 3 langkah:
 1. Pengguna paham istilah "panjang ruangan", "lebar ruangan", dan "tinggi dinding" tanpa penjelasan tambahan.
 2. Harga simulasi cukup dekat dengan harga asli sehingga tidak menyesatkan (perlu wawancara pemilik toko dan update `price_status` ke `confirmed`).
 3. Rumus draft (waste 5%, 70 bata/m², 0,1 sak/m², dinding 4 sisi, cutout 1,8/1,2 m²) sesuai kebiasaan tukang di Klaten.
-4. Nomor WhatsApp placeholder `6281234567890` diganti nomor toko sebelum dipakai.
+4. Nomor WhatsApp placeholder `6288905892629` diganti nomor toko sebelum dipakai.
 5. Pengguna mau mengirim pesan WA setelah melihat nota.
 
 ## Langkah berikutnya (di luar MVP)

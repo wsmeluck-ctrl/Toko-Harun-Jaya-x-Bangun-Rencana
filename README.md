@@ -78,7 +78,7 @@ Jangan commit nilai asli. Kunci server tidak boleh berawalan `VITE_`.
    - `/admin` → login → request `/api/admin-stats` harus mengembalikan JSON (bukan HTML).
    - Bila Supabase/Gemini gagal, aplikasi tetap berjalan memakai fallback Mode Demo.
 
-## Batasan Jujur
+## Batasan 
 - Harga produk adalah simulasi/demo, bukan harga final toko.
 - Rumus perhitungan material berstatus `draft` (belum divalidasi tukang).
 - AI hanya mengekstrak niat; tidak menghitung material/harga.

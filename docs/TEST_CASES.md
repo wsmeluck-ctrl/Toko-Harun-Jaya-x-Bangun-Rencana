@@ -19,10 +19,10 @@ Jalankan: `npx vitest run` (51 test, 11 file). Build: `npm run build`.
 | T-17 | `engine.test.ts` | Tier harga | Keramik 3×4: Hemat 503.000 / Standar 720.000 / Premium 1.040.000; jumlah material sama |
 | T-17b | `engine.test.ts` | `compareTiers` bata 3×4 | 2.329.750 / 2.773.700 / 3.617.600 |
 | T-09 | `src/utils/format.test.ts` | `formatRp` | "Rp 52.000", "Rp 2.773.700", "Rp 720.000", "Rp 900" |
-| T-10 | `format.test.ts` | `formatQty`, `formatWA` | "2,5", "0,5", "2.573"; nomor 08/+62/62 → "6281234567890" |
+| T-10 | `format.test.ts` | `formatQty`, `formatWA` | "2,5", "0,5", "2.573"; nomor 08/+62/62 → "6288905892629" |
 | T-11 | `format.test.ts` | `formatPesanWA` bata 3×4 | "Dinding 4 sisi · (3+4)×2×2,5 m · Luas 35 m²", "Luas dinding efektif: 35 m²", 3 baris material, total Rp 2.773.700 |
 | T-11b | `format.test.ts` | Cutout di pesan | "Luas 35 m² − 2 pintu (3,6 m²) − 1 jendela (1,2 m²) = 30,2 m²"; tanpa bukaan → null |
-| T-12 | `format.test.ts` | `formatDaftarTeks`, `buatTautanWA` | Daftar teks rapi; tautan `https://wa.me/6281234567890?text=...` |
+| T-12 | `format.test.ts` | `formatDaftarTeks`, `buatTautanWA` | Daftar teks rapi; tautan `https://wa.me/6288905892629?text=...` |
 | T-13 | `src/utils/permalink.test.ts` | Slug + roundtrip | `?job=keramik&p=3&l=4&tier=standar`, `?job=bata&p=3&l=4&t=3&tier=premium` kembali benar |
 | T-13b | `permalink.test.ts` | Default URL | `t` default 2,5; tier tak dikenal → standar |
 | T-13c | `permalink.test.ts` | URL rusak | kosong/tanpa job/p=0/negatif/abc/>200/pintu=-1/jendela=1.5 → null |
