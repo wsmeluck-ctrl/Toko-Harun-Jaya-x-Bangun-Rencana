@@ -1,42 +1,60 @@
 /**
  * Vercel Serverless Function: POST /api/advisor
- * Body: { "text": "cerita renovasi dari pelanggan" }
- * Env: GEMINI_API_KEY (atur di Vercel, JANGAN pakai awalan VITE_)
+ * Body: { "prompt": "cerita renovasi dari pelanggan" }
+ * Env: GEMINI_API_KEY  (server-side, JANGAN pakai awalan VITE_)
+ *      GEMINI_MODEL    (opsional; default gemini-2.0-flash)
  *
- * AI hanya membaca cerita dan mengubahnya jadi parameter ukuran.
- * AI TIDAK menghitung jumlah material atau harga. Itu tugas kalkulator.
+ * AI hanya membaca cerita dan mengekstrak parameter ukuran (termasuk multi-bidang).
+ * AI TIDAK menghitung jumlah material atau harga. Itu tugas kalkulator (engine.ts).
+ * Timeout Gemini: 5 detik. Error → { error, fallback: "manual_form" } status 500.
  */
 
-type AdvisorResult = {
-  job_type: 'keramik_lantai' | 'pengecatan' | 'pasangan_bata' | null;
-  p: number | null;
-  l: number | null;
-  t: number | null;
-  balasan: string;
+export type AdvisorJob = 'keramik_lantai' | 'pengecatan' | 'pasangan_bata' | 'unknown';
+
+export type AdvisorArea = { p: number; l: number; t?: number | null };
+
+export type AdvisorResult = {
+  job_type: AdvisorJob;
+  areas: AdvisorArea[];
+  cutout: { pintu: number; jendela: number };
+  confidence: number;
+  needs_more_info: boolean;
+  missing_fields: string[];
+  rekomendasi: string[];
 };
 
 type GeminiResponse = {
   candidates?: { content?: { parts?: { text?: string }[] } }[];
 };
 
-const JOBS = ['keramik_lantai', 'pengecatan', 'pasangan_bata'] as const;
-const MODEL = 'gemini-2.0-flash';
-const MAX_TEXT = 500;
+const JOBS: AdvisorJob[] = ['keramik_lantai', 'pengecatan', 'pasangan_bata', 'unknown'];
+const MODEL_DEFAULT = 'gemini-2.0-flash';
+const MODEL_CADANGAN = 'gemini-3.5-flash-lite';
+const TIMEOUT_MS = 5000;
+const MAX_PROMPT = 500;
+const MAX_AREAS = 4;
+const INVALID = Symbol('invalid');
 
 const SYSTEM_PROMPT = `Kamu adalah asisten renovasi untuk Toko Harun Jaya, toko bangunan di Klaten.
-Tugasmu HANYA membaca cerita pelanggan dan mengubahnya menjadi parameter ukuran. JANGAN menghitung jumlah material, dus, sak, kaleng, atau harga. Hitungan dilakukan kalkulator terpisah.
+Tugasmu HANYA membaca cerita pelanggan dan mengekstrak parameter ukuran. JANGAN menghitung jumlah material, dus, sak, kaleng, bata, atau harga. Hitungan dilakukan kalkulator terpisah.
 
 Pekerjaan yang didukung:
-- "keramik_lantai": keramik atau ubin lantai, misalnya "lantai kamar mandi 2x2". Butuh p (panjang, meter) dan l (lebar, meter).
-- "pengecatan": mengecat dinding. Butuh p (panjang dinding, meter), l (lebar ruangan, meter), t (tinggi dinding, meter).
-- "pasangan_bata": pasang bata, tembok, atau dinding baru. Butuh p (panjang dinding, meter), l (lebar ruangan, meter), t (tinggi dinding, meter).
+- "keramik_lantai": keramik atau ubin lantai. Butuh panjang dan lebar lantai (satu atau beberapa bidang).
+- "pengecatan": mengecat dinding. Butuh panjang ruangan, lebar ruangan, tinggi dinding.
+- "pasangan_bata": pasang bata, tembok, atau dinding baru. Butuh panjang ruangan, lebar ruangan, tinggi dinding.
+- "unknown": jika jenis pekerjaan tidak jelas.
 
 Aturan:
-- Jika tinggi tidak disebut untuk pengecatan atau pasangan bata, isi t dengan 2.5.
-- Jika ukuran belum disebut, isi null untuk angka yang belum ada.
-- Jika pengguna hanya menyebut satu angka (misalnya "dinding 3 meter"), anggap itu p.
-- Jawab HANYA JSON valid dengan bentuk: {"job_type": "keramik_lantai" | "pengecatan" | "pasangan_bata" | null, "p": number | null, "l": number | null, "t": number | null, "balasan": string}
-- "balasan" berisi 1-2 kalimat bahasa Indonesia yang sopan, tanpa hasil hitungan dan tanpa harga. Jika ada angka yang null, sebutkan ukuran apa yang masih kurang.`;
+- Semua ukuran dalam meter. Tulisan "3x4" berarti panjang 3, lebar 4.
+- Jika pelanggan menyebut beberapa ruangan/bidang, buat array areas terpisah (maks 4).
+- Jika tinggi dinding tidak disebut untuk pengecatan atau pasangan bata, isi tinggi dengan 2.5.
+- Jika jumlah pintu atau jendela tidak disebut, isi 0.
+- Isi null untuk angka yang tidak disebut dan tulis nama field-nya di missing_fields ("panjang", "lebar", "tinggi").
+- confidence adalah angka 0 sampai 1.
+- needs_more_info bernilai true bila masih ada dimensi wajib yang null.
+- rekomendasi adalah daftar 3 sampai 5 bahan pendukung yang sering dipakai (nama bahan saja, tanpa jumlah, satuan, atau harga). Jangan hitung jumlah material.
+- Jawab HANYA JSON valid dengan bentuk:
+{"job_type":"keramik_lantai"|"pengecatan"|"pasangan_bata"|"unknown","areas":[{"p":number,"l":number,"t":number|null}],"cutout":{"pintu":number,"jendela":number},"confidence":number,"needs_more_info":boolean,"missing_fields":string[],"rekomendasi":string[]}`;
 
 function json(body: unknown, status: number): Response {
   return new Response(JSON.stringify(body), {
@@ -45,8 +63,91 @@ function json(body: unknown, status: number): Response {
   });
 }
 
-function angkaValid(v: unknown): number | null {
-  return typeof v === 'number' && Number.isFinite(v) && v > 0 && v <= 200 ? v : null;
+function errorResponse(error: string, status: number): Response {
+  return json({ error, fallback: 'manual_form' }, status);
+}
+
+function bacaAngka(v: unknown): number | null | typeof INVALID {
+  if (v === undefined || v === null) return null;
+  if (typeof v === 'number' && Number.isFinite(v) && v > 0 && v <= 200) return v;
+  return INVALID;
+}
+
+function bacaBukaan(v: unknown): number | typeof INVALID {
+  if (v === undefined || v === null) return 0;
+  if (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 50) return v;
+  return INVALID;
+}
+
+function bacaArea(v: unknown): AdvisorArea | typeof INVALID {
+  if (!v || typeof v !== 'object') return INVALID;
+  const o = v as Record<string, unknown>;
+  const p = bacaAngka(o.p);
+  const l = bacaAngka(o.l);
+  let t = bacaAngka(o.t);
+  if (p === INVALID || l === INVALID || t === INVALID) return INVALID;
+  if (t === null) t = null;
+  return { p: p as number, l: l as number, t };
+}
+
+/** Validasi JSON dari Gemini sebelum dikirim ke klien. Null = tidak valid. */
+export function normalisasiSaran(data: unknown): AdvisorResult | null {
+  if (!data || typeof data !== 'object') return null;
+  const d = data as Record<string, unknown>;
+
+  const job: AdvisorJob = JOBS.includes(d.job_type as AdvisorJob)
+    ? (d.job_type as AdvisorJob)
+    : 'unknown';
+
+  if (!Array.isArray(d.areas) || d.areas.length === 0) return null;
+  if (d.areas.length > MAX_AREAS) return null;
+
+  const areas: AdvisorArea[] = [];
+  for (const a of d.areas) {
+    const parsed = bacaArea(a);
+    if (parsed === INVALID) return null;
+    areas.push(parsed as AdvisorArea);
+  }
+
+  const cutoutRaw = d.cutout && typeof d.cutout === 'object' ? d.cutout : {};
+  const co = cutoutRaw as Record<string, unknown>;
+  const pintu = bacaBukaan(co.pintu);
+  const jendela = bacaBukaan(co.jendela);
+  if (pintu === INVALID || jendela === INVALID) return null;
+
+  // Tinggi default 2,5 m untuk pekerjaan dinding bila tidak disebut.
+  if (job === 'pengecatan' || job === 'pasangan_bata') {
+    for (const a of areas) {
+      if (a.t === null) a.t = 2.5;
+    }
+  }
+
+  const confidenceRaw =
+    typeof d.confidence === 'number' && Number.isFinite(d.confidence) ? d.confidence : 0;
+  const confidence = Math.min(1, Math.max(0, confidenceRaw));
+
+  const missingRaw = Array.isArray(d.missing_fields) ? d.missing_fields : [];
+  const missing = missingRaw
+    .filter((x): x is string => typeof x === 'string')
+    .slice(0, 8);
+
+  const needs_more_info = d.needs_more_info === true;
+
+  const rekomendasiRaw = Array.isArray(d.rekomendasi) ? d.rekomendasi : [];
+  const rekomendasi = rekomendasiRaw
+    .filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+    .map((x) => x.trim())
+    .slice(0, 6);
+
+  return {
+    job_type: job,
+    areas,
+    cutout: { pintu: pintu as number, jendela: jendela as number },
+    confidence,
+    needs_more_info,
+    missing_fields: missing,
+    rekomendasi,
+  };
 }
 
 function parseAdvisorJson(raw: string): AdvisorResult | null {
@@ -61,79 +162,81 @@ function parseAdvisorJson(raw: string): AdvisorResult | null {
   } catch {
     return null;
   }
-  if (!data || typeof data !== 'object') return null;
-  const d = data as Record<string, unknown>;
-  const job =
-    typeof d.job_type === 'string' && (JOBS as readonly string[]).includes(d.job_type)
-      ? (d.job_type as AdvisorResult['job_type'])
-      : null;
-  return {
-    job_type: job,
-    p: angkaValid(d.p),
-    l: angkaValid(d.l),
-    t: angkaValid(d.t),
-    balasan: typeof d.balasan === 'string' ? d.balasan.slice(0, 400) : '',
-  };
+  return normalisasiSaran(data);
+}
+
+function daftarModel(): string[] {
+  const utama = process.env.GEMINI_MODEL?.trim() || MODEL_DEFAULT;
+  return Array.from(new Set([utama, MODEL_CADANGAN]));
 }
 
 export default async function handler(request: Request): Promise<Response> {
   if (request.method !== 'POST') {
-    return json({ error: 'method_not_allowed' }, 405);
+    return errorResponse('method_not_allowed', 405);
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return json({ error: 'not_configured' }, 503);
+    return errorResponse('not_configured', 500);
   }
 
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return json({ error: 'bad_request' }, 400);
+    return errorResponse('bad_request', 400);
   }
 
-  const text =
-    body && typeof body === 'object' && typeof (body as { text?: unknown }).text === 'string'
-      ? (body as { text: string }).text.trim()
+  const prompt =
+    body && typeof body === 'object' && typeof (body as { prompt?: unknown }).prompt === 'string'
+      ? (body as { prompt: string }).prompt.trim()
       : '';
 
-  if (text.length < 5) return json({ error: 'too_short' }, 400);
-  if (text.length > MAX_TEXT) return json({ error: 'too_long' }, 400);
+  if (prompt.length < 5) return errorResponse('prompt_too_short', 400);
+  if (prompt.length > MAX_PROMPT) return errorResponse('prompt_too_long', 400);
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
+  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
   try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(
-        apiKey
-      )}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: [{ role: 'user', parts: [{ text }] }],
-          generationConfig: { temperature: 0.2, responseMimeType: 'application/json' },
-        }),
+    let lastError = 'upstream_error';
+
+    for (const model of daftarModel()) {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+          model
+        )}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.1, responseMimeType: 'application/json' },
+          }),
+        }
+      );
+
+      if (!res.ok) {
+        lastError = res.status === 404 ? 'model_unavailable' : 'upstream_error';
+        continue;
       }
-    );
 
-    if (!res.ok) {
-      return json({ error: 'upstream_error' }, 502);
+      const data = (await res.json()) as GeminiResponse;
+      const raw =
+        data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
+      const parsed = parseAdvisorJson(raw);
+      if (!parsed) {
+        lastError = 'bad_response';
+        continue;
+      }
+      return json(parsed, 200);
     }
 
-    const data = (await res.json()) as GeminiResponse;
-    const raw = data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
-    const parsed = parseAdvisorJson(raw);
-    if (!parsed) {
-      return json({ error: 'bad_response' }, 502);
-    }
-    return json(parsed, 200);
+    return errorResponse(lastError, 500);
   } catch {
-    return json({ error: 'timeout' }, 504);
+    return errorResponse('timeout', 500);
   } finally {
     clearTimeout(timeout);
   }

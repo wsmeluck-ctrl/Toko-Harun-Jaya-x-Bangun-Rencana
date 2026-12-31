@@ -1,13 +1,14 @@
-import type { JobType, WizardState } from '@/types';
+import type { JobType, Tier, WizardArea, WizardDims, WizardState } from '@/types';
 
 const KEY = 'bangunrencana:wizard:v1';
 const JOBS: JobType[] = ['keramik_lantai', 'pengecatan', 'pasangan_bata'];
+const TIERS: Tier[] = ['hemat', 'standar', 'premium'];
 
 function isNullableNumber(v: unknown): v is number | null {
   return v === null || (typeof v === 'number' && Number.isFinite(v));
 }
 
-type SavedState = Pick<WizardState, 'step' | 'jobType' | 'dimensions' | 'mode'>;
+type SavedState = Pick<WizardState, 'step' | 'jobType' | 'dimensions' | 'tier' | 'mode'>;
 
 export function loadState(): Partial<SavedState> | null {
   try {
@@ -23,10 +24,37 @@ export function loadState(): Partial<SavedState> | null {
       out.jobType = s.jobType as JobType | null;
     }
     if (s.mode === 'awam' || s.mode === 'tukang') out.mode = s.mode;
+    if (TIERS.includes(s.tier as Tier)) out.tier = s.tier as Tier;
     if (s.dimensions && typeof s.dimensions === 'object') {
       const d = s.dimensions as Record<string, unknown>;
       if (isNullableNumber(d.p) && isNullableNumber(d.l) && isNullableNumber(d.t)) {
-        out.dimensions = { p: d.p, l: d.l, t: d.t };
+        const dims: WizardDims = {
+          p: d.p,
+          l: d.l,
+          t: d.t,
+          pintu: isNullableNumber(d.pintu) ? d.pintu : null,
+          jendela: isNullableNumber(d.jendela) ? d.jendela : null,
+        };
+        if (Array.isArray(d.areas)) {
+          const areas: WizardArea[] = [];
+          for (const item of d.areas) {
+            if (!item || typeof item !== 'object') continue;
+            const a = item as Record<string, unknown>;
+            if (
+              typeof a.id === 'string' &&
+              typeof a.label === 'string' &&
+              isNullableNumber(a.p) &&
+              isNullableNumber(a.l) &&
+              isNullableNumber(a.t)
+            ) {
+              areas.push({ id: a.id, label: a.label, p: a.p, l: a.l, t: a.t });
+            }
+          }
+          if (areas.length > 0) out.dimensions = { ...dims, areas };
+          else out.dimensions = dims;
+        } else {
+          out.dimensions = dims;
+        }
       }
     }
     return Object.keys(out).length > 0 ? out : null;
@@ -41,6 +69,7 @@ export function saveState(state: WizardState): void {
       step: state.step,
       jobType: state.jobType,
       dimensions: state.dimensions,
+      tier: state.tier,
       mode: state.mode,
     };
     window.localStorage.setItem(KEY, JSON.stringify(data));

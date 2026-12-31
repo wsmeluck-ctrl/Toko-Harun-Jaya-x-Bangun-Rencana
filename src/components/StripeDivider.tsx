@@ -1,4 +1,4 @@
-/** Divider section: stripe diagonal oranye-hitam tipis. */
+/** Divider section: tick ruler (penggaris) tipis. */
 export default function StripeDivider() {
-  return <div className="stripe-divider no-print" aria-hidden="true" />;
+  return <div className="ruler-divider no-print" aria-hidden="true" />;
 }

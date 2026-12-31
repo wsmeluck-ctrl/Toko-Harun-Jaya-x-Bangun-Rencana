@@ -1,6 +1,7 @@
-import { store } from '@/data/store';
+import { useStore } from '@/services/store';
 
 export default function Footer() {
+  const store = useStore();
   return (
     <footer className="border-t border-line bg-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 md:flex-row md:items-start md:justify-between md:px-6">

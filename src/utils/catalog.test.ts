@@ -6,15 +6,16 @@ import { store } from '@/data/store';
 import { SEMUA_KATEGORI, daftarKategori, filterProduk } from './catalog';
 
 describe('data dan katalog', () => {
-  it('T-16: 15 produk unik, semua harga simulasi dan valid', () => {
-    expect(produk).toHaveLength(15);
+  it('T-16: 151 produk unik, semua harga terkonfirmasi dan valid', () => {
+    expect(produk).toHaveLength(151);
     const ids = produk.map((p) => p.id);
-    expect(new Set(ids).size).toBe(15);
+    expect(new Set(ids).size).toBe(151);
     for (const p of produk) {
-      expect(p.id).toMatch(/^P-\d{2}$/);
+      expect(p.id).toMatch(/^P-\d{2,3}$/);
       expect(p.price).toBeGreaterThan(0);
-      expect(p.price_status).toBe('simulation');
+      expect(p.price_status).toBe('confirmed');
       expect(p.unit.length).toBeGreaterThan(0);
+      expect(p.spec, `spec ${p.id}`).toBeTruthy();
     }
   });
 
@@ -29,11 +30,13 @@ describe('data dan katalog', () => {
       'Perekat',
       'Besi',
       'Plumbing',
+      'Paku',
+      'Atap',
     ]);
 
-    expect(filterProduk(produk, SEMUA_KATEGORI)).toHaveLength(15);
+    expect(filterProduk(produk, SEMUA_KATEGORI)).toHaveLength(151);
     const cat = filterProduk(produk, 'Cat');
-    expect(cat.map((p) => p.id)).toEqual(['P-06', 'P-07']);
+    expect(cat.map((p) => p.id)).toEqual(['P-06', 'P-07', 'P-160', 'P-161', 'P-162', 'P-163', 'P-164', 'P-165', 'P-166']);
     expect(filterProduk(produk, 'Tidak Ada')).toEqual([]);
     expect(filterProduk([], SEMUA_KATEGORI)).toEqual([]);
   });
@@ -60,6 +63,6 @@ describe('data dan katalog', () => {
     // Preset kamar mandi 2×2 → 275.000; cat kamar 3×4 → 270.000; dinding 3×4 → 673.800
     expect(calculate('keramik_lantai', { p: 2, l: 2 }).total).toBe(275000);
     expect(calculate('pengecatan', { p: 3, l: 4, t: 2.5 }).total).toBe(270000);
-    expect(calculate('pasangan_bata', { p: 3, l: 4, t: 2.5 }).total).toBe(673800);
+    expect(calculate('pasangan_bata', { p: 3, l: 4, t: 2.5 }).total).toBe(2773700);
   });
 });

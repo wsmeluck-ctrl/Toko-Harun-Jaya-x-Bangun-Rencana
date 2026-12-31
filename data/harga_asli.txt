@@ -1,0 +1,176 @@
+Gypsum	ceil(luas ÷ 2.88 × (1 + waste))	Rp75.000/lembar
+
+Genteng	ceil(luas_atap × kebutuhan_per_m2 × (1 + waste))	Rp2.500/buah
+
+Baja Ringan	luas_atap × koefisien_baja_ringan	Rp75.000/batang
+
+Reng	panjang_total_reng ÷ panjang_batang	Rp35.000/batang
+
+Keramik	ceil((luas ÷ isi_dus) × (1 + waste))	Mulai Rp65.000/dus
+
+Perekat Keramik	ceil(luas × koefisien_perekat)	Rp65.000/sak
+
+Nat Keramik	ceil(luas × koefisien_nat)	Rp15.000/kg
+ Paku Kayu 2 cm	Rp22.000/kg
+Paku Kayu 2,5 cm	Rp20.000/kg
+Paku Kayu 3 cm	Rp19.000/kg
+Paku Kayu 4 cm	Rp18.000/kg
+Paku Kayu 5 cm	Rp17.000/kg
+Paku Kayu 7 cm	Rp17.000/kg
+Paku Kayu 10 cm	Rp17.000/kg
+ Paku Payung/Seng 7 cm	Rp28.000/kg
+Paku Payung/Seng 10 cm	Rp34.000/kg
+ Paku Beton putih 2,5 cm	Rp38.000/kg
+Paku Beton putih 3 cm	Rp38.000/kg
+Paku Beton putih 4 cm	Rp38.000/kg
+Paku Beton putih 5 cm	Rp38.000/kg
+Paku Kayu 6 cm	Rp36.000/kg
+Paku Kayu 7 cm	Rp36.000/kg
+Paku Kayu 10 cm	Rp36.000/kg
+Paku Kayu 12,5 cm	Rp36.000/kg
+ Paku Beton hitam 3 cm	Rp20.000/kg
+Paku Beton hitam 5 cm	Rp19.000/kg
+Paku Beton hitam 7 cm	Rp17.000/kg
+ Besi Beton TARIK 4 mm	3,8 mm	Rp15.000
+Besi Beton TARIK 4 mm	4 mm	Rp16.000
+Besi Beton TARIK 5 mm	4,2 mm	Rp17.000
+Besi Beton TARIK 6 mm	5,2 mm	Rp21.500
+Besi Beton TARIK 6 mm	5,6 mm	Rp26.000
+Besi Beton TARIK 6 mm	5,8 mm	Rp26.500
+ Besi Beton 8 SRB SNI	7,1 mm	Rp38.000
+Besi Beton 10 SRB SNI	9,1 mm	Rp57.600
+Besi Beton 12 SRB SNI	11,2 mm	Rp81.600
+Besi Beton D 13 SRB SNI	12,2 mm	Rp154.300
+Besi Beton D 16 SRB SNI	15,2 mm	Rp154.400
+Besi Beton 8 SPI BJKU	7 mm	Rp37.000
+Besi Beton 10 SPI BJKU	8,7 mm	Rp53.000
+Besi Beton 12 SPI BJKU	10,5 mm	Rp74.500
+Besi Beton 8 MSS BJKU	6,2 mm	Rp32.000
+Besi Beton 10 MSS BJKU	8 mm	Rp47.000
+Besi Beton 12 MSS BJKU	9,5 mm	Rp62.000
+Besi Beton 8 TJ SNI	7,5 mm	Rp43.000
+ Besi Beton 10 TJ SNI	9,5 mm	Rp64.000
+Besi Beton 12 TJ SNI	11,5 mm	Rp86.000
+Besi Beton D 10 TJ SNI	9,5 mm	Rp65.000
+Besi Beton D 13 TJ SNI	12,5 mm	Rp105.000
+Besi Beton D 16 TJ SNI	15,5 mm	Rp160.000
+Besi Beton D 19 TJ SNI	18,5 mm	Rp235.000
+Besi Beton 8 IBD SNI	7,8 mm	Rp46.000
+Besi Beton 10 IBD SNI	9,8 mm	Rp66.000
+Besi Beton 12 IBD SNI	11,8 mm	Rp97.000
+Besi Beton D 13 IBD SNI ( Ulir )	12,8 mm	Rp113.000
+Besi Beton D 16 IBD SNI ( Ulir )	15,8 mm	Rp167.000
+Besi Beton D 19 IBD SNI ( Ulir )	18,8 mm	Rp222.000
+Besi Beton 16 TJ SNI ( Polos )	15,5 mm	Rp153.000
+Seng gelombang
+0.20 mm x 1,8 m x 80 cm	Rp48.000/lembar
+0,25 mm x 180 cm	Rp62.000/lembar
+0,25 mm x 210 cm	Rp69.500/lembar
+0,25 mm x 240 cm	Rp81.500/lembar
+0,25 mm x 300 cm	Rp101.000/lembar
+0,3 mm x 180 cm	Rp68.000/lembar
+0,3 mm x 210 cm	Rp80.000/lembar
+0,3 mm x 240 cm	Rp90.000/lembar
+0,3 mm x 300 cm	Rp114.000/lembar
+Dulux	Catylac Interior White	Rp158.000
+Dulux	Catylac Interior Cascade	Rp158.000
+	Nippon Paint	Vinilex Pro White	Rp120.000
+	Nippon Paint	Vinilex Pro Super White	Rp120.000
+Nippon Paint	Vinilex Pro Cream	Rp120.000
+	Avian	Avitex Super White	Rp137.000
+Avian	Avitex Brilliant White	Rp137.000
+ Daftar Harga Keramik Lantai Platinum Ukuran 20×20
+Spesifikasi Keramik	Satuan	Harga 
+Keramik Galaxy black, brown, cream, grey, white KW- A	m2(25/dos)	Rp40.000
+Keramik Petra cream, terracota KW- A	m2(25/dos)	Rp40.000
+Keramik Roxy black, blue, brown, green, grey, red KW- A	m2(25/dos)	Rp40.000
+Keramik Alpha blue, green KW- A	m2(25/dos)	Rp42.000
+Keramik Track brown, grey KW- A	m2(25/dos)	Rp44.500
+
+ uk 30x30
+
+Keramik Jungle red, green, grey, red KW- A	m2(11/dos)	Rp37.000
+Keramik Capri brown, grey KW- A	m2(11/dos)	Rp37.500
+Keramik Marble brown KW- A	m2(11/dos)	Rp38.000
+Keramik Newton brown, green, grey KW- A	m2(11/dos)	Rp38.000
+Keramik Mahoni brown, cream KW- A	m2(11/dos)	Rp39.000
+Keramik Cargo, brown, grey, dark brown, dark grey KW- A	m2(11/dos)	Rp46.000
+Keramik Clarin, bone, brown, grey KW- A	m2(11/dos)	Rp46.000
+Keramik Cordon, bone, brown, cream KW- A	m2(11/dos)	Rp46.000
+Keramik Bintan, bone, brown, cream KW- A	m2(11/dos)	Rp47.500
+
+ Uk 50x50
+
+Keramik Ecco grey, brown KW- A	m2(4/dos)	Rp70.000
+Keramik Gobi cream, grey KW- A	m2(4/dos)	Rp70.000
+
+uk 60x60
+
+Keramik Cavalli, cream, white KW- A	m2(4/dos)	Rp82.000
+Keramik Fredo, cream, grey KW- A	m2(4/dos)	Rp82.000
+Keramik Fresno, cream, grey KW- A	m2(4/dos)	v82.000
+Keramik Salsa, cream, grey KW- A	m2(4/dos)	Rp82.000
+Keramik Sicillia, grey KW- A	m2(4/dos)	Rp82.000
+Keramik Sonata, brown KW- A	m2(4/dos)	Rp82.000
+Keramik Strata, cream, grey KW- A	m2(4/dos)	Rp82.000
+Keramik Tequila, cream, white KW- A	m2(4/dos)	Rp82.000
+Keramik Tosca, cream, white KW- A	m2(4/dos)	Rp82.000
+Keramik Tudor, cream, white KW- A	m2(4/dos)	Rp82.000
+Keramik Teakwood, beige, brown, latte KW- A	m2(4/dos)	Rp82.000
+Daftar Harga Keramik Lantai Arwana
+Spesifikasi Keramik	Satuan	Harga 
+Keramik Warna Tua 20 x 20	m2	Rp37.500
+Keramik Warna Muda 20 x 20	m2	Rp35.000
+Keramik Warna Putih 30 x 30	m2	Rp31.500
+Keramik Warna Marble 30 x 30	m2	Rp36.000
+Keramik Warna Fancy 30 x 30	m2	Rp40.500
+Keramik Warna Putih 40 x 40	m2	Rp37.500
+Keramik Warna Marble 40 x 40	m2	Rp42.500
+
+Daftar Harga Keramik Dinding Arwana
+Spesifikasi Keramik	Satuan	Harga 
+Keramik Warna Tua 20 x 20	m2	Rp37.500
+Keramik Warna Muda 20 x 20	m2	Rp35.000
+Keramik Warna Putih 30 x 30	m2	Rp31.500
+Keramik Warna Marble 30 x 30	m2	Rp36.000
+Keramik Warna Fancy 30 x 30	m2	Rp40.500
+Keramik Warna Putih 40 x 40	m2	Rp37.500
+Keramik Warna Marble 40 x 40	m2	Rp42.500
+Daftar Harga Keramik Dinding Platinum 20×20
+Keramik Galaxy black, brown, cream, grey, white KW- A	m2(25/dos)	Rp39.500
+Keramik Petra cream, terracota KW- A	m2(25/dos)	Rp39.500
+Keramik Roxy black, blue, brown, green, grey, red KW-
+A	m2(25/dos)	Rp39.500
+Alpha blue, green KW- A	m2(25/dos)	Rp42.000
+Track brown, grey KW- A	m2(25/dos)	Rp44.500
+
+Daftar Harga Keramik Dinding Platinum 30×30
+Spesifikasi Keramik	Satuan	Harga
+Keramik Jungle red, green, grey, red KW- A	m2(11/dos)	Rp36.500
+Keramik Capri brown, grey KW- A	m2(11/dos)	Rp37.000
+Keramik Marble brown KW- A	m2(11/dos)	Rp38.000
+Keramik Newton brown, green, grey KW- A	m2(11/dos)	Rp38.000
+Keramik Mahoni brown, cream KW- A	m2(11/dos)	Rp39.000
+Keramik Cargo, brown, grey, dark brown, dark grey KW- A	m2(11/dos)	Rp46.000
+Keramik Clarin, bone, brown, grey KW- A	m2(11/dos)	Rp46.000
+Keramik Cordon, bone, brown, cream KW- A	m2(11/dos)	Rp46.000
+Keramik Bintan, bone, brown, cream KW- A	m2(11/dos)	Rp47.500
+
+Daftar Harga Keramik Dinding Platinum 50×50
+Spesifikasi Keramik	Satuan	Harga 
+Keramik Ecco grey, brown KW- A	m2(4/dos)	Rp70.000
+Keramik Gobi cream, grey KW- A	m2(4/dos)	Rp70.000 
+
+Daftar Harga Keramik Dinding Platinum 60×60
+Spesifikasi Keramik	Satuan	Harga 
+Keramik Cavalli, cream, white KW- A	m2(4/dos)	Rp82.000
+Keramik Fredo, cream, grey KW- A	m2(4/dos)	Rp82.000
+Keramik Fresno, cream, grey KW- A	m2(4/dos)	Rp82.000
+Keramik Salsa, cream, grey KW- A	m2(4/dos)	Rp82.000
+Keramik Sicillia, grey KW- A	m2(4/dos)	Rp82.000
+Keramik Sonata, brown KW- A	m2(4/dos)	Rp82.000
+Keramik Strata, cream, grey KW- A	m2(4/dos)	Rp82.000
+Keramik Tequila, cream, white KW- A	m2(4/dos)	Rp82.000
+Keramik Tosca, cream, white KW- A	m2(4/dos)	Rp82.000
+Keramik Tudor, cream, white KW- A	m2(4/dos)	Rp82.000
+Keramik Teakwood, beige, brown, latte KW- A	m2(4/dos)	Rp82.000

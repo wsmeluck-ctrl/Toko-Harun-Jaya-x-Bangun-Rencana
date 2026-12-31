@@ -1,0 +1,712 @@
+[
+  {
+    "name": "Gypsum",
+    "unit": "lembar",
+    "price": 75000
+  },
+  {
+    "name": "Genteng",
+    "unit": "buah",
+    "price": 2500
+  },
+  {
+    "name": "Baja Ringan",
+    "unit": "batang",
+    "price": 75000
+  },
+  {
+    "name": "Reng",
+    "unit": "batang",
+    "price": 35000
+  },
+  {
+    "name": "Keramik",
+    "unit": "dus",
+    "price": 65000
+  },
+  {
+    "name": "Perekat Keramik",
+    "unit": "sak",
+    "price": 65000
+  },
+  {
+    "name": "Nat Keramik",
+    "unit": "kg",
+    "price": 15000
+  },
+  {
+    "name": "Paku Kayu 2 cm",
+    "unit": "kg",
+    "price": 22000
+  },
+  {
+    "name": "Paku Kayu 2,5 cm",
+    "unit": "kg",
+    "price": 20000
+  },
+  {
+    "name": "Paku Kayu 3 cm",
+    "unit": "kg",
+    "price": 19000
+  },
+  {
+    "name": "Paku Kayu 4 cm",
+    "unit": "kg",
+    "price": 18000
+  },
+  {
+    "name": "Paku Kayu 5 cm",
+    "unit": "kg",
+    "price": 17000
+  },
+  {
+    "name": "Paku Kayu 7 cm",
+    "unit": "kg",
+    "price": 17000
+  },
+  {
+    "name": "Paku Kayu 10 cm",
+    "unit": "kg",
+    "price": 17000
+  },
+  {
+    "name": "Paku Payung/Seng 7 cm",
+    "unit": "kg",
+    "price": 28000
+  },
+  {
+    "name": "Paku Payung/Seng 10 cm",
+    "unit": "kg",
+    "price": 34000
+  },
+  {
+    "name": "Paku Beton putih 2,5 cm",
+    "unit": "kg",
+    "price": 38000
+  },
+  {
+    "name": "Paku Beton putih 3 cm",
+    "unit": "kg",
+    "price": 38000
+  },
+  {
+    "name": "Paku Beton putih 4 cm",
+    "unit": "kg",
+    "price": 38000
+  },
+  {
+    "name": "Paku Beton putih 5 cm",
+    "unit": "kg",
+    "price": 38000
+  },
+  {
+    "name": "Paku Kayu 6 cm",
+    "unit": "kg",
+    "price": 36000
+  },
+  {
+    "name": "Paku Kayu 7 cm",
+    "unit": "kg",
+    "price": 36000
+  },
+  {
+    "name": "Paku Kayu 10 cm",
+    "unit": "kg",
+    "price": 36000
+  },
+  {
+    "name": "Paku Kayu 12,5 cm",
+    "unit": "kg",
+    "price": 36000
+  },
+  {
+    "name": "Paku Beton hitam 3 cm",
+    "unit": "kg",
+    "price": 20000
+  },
+  {
+    "name": "Paku Beton hitam 5 cm",
+    "unit": "kg",
+    "price": 19000
+  },
+  {
+    "name": "Paku Beton hitam 7 cm",
+    "unit": "kg",
+    "price": 17000
+  },
+  {
+    "name": "Besi Beton TARIK 4 mm 3,8 mm",
+    "unit": "buah",
+    "price": 15000
+  },
+  {
+    "name": "Besi Beton TARIK 4 mm 4 mm",
+    "unit": "buah",
+    "price": 16000
+  },
+  {
+    "name": "Besi Beton TARIK 5 mm 4,2 mm",
+    "unit": "buah",
+    "price": 17000
+  },
+  {
+    "name": "Besi Beton TARIK 6 mm 5,2 mm",
+    "unit": "buah",
+    "price": 21500
+  },
+  {
+    "name": "Besi Beton TARIK 6 mm 5,6 mm",
+    "unit": "buah",
+    "price": 26000
+  },
+  {
+    "name": "Besi Beton TARIK 6 mm 5,8 mm",
+    "unit": "buah",
+    "price": 26500
+  },
+  {
+    "name": "Besi Beton 8 SRB SNI 7,1 mm",
+    "unit": "buah",
+    "price": 38000
+  },
+  {
+    "name": "Besi Beton 10 SRB SNI 9,1 mm",
+    "unit": "buah",
+    "price": 57600
+  },
+  {
+    "name": "Besi Beton 12 SRB SNI 11,2 mm",
+    "unit": "buah",
+    "price": 81600
+  },
+  {
+    "name": "Besi Beton D 13 SRB SNI 12,2 mm",
+    "unit": "buah",
+    "price": 154300
+  },
+  {
+    "name": "Besi Beton D 16 SRB SNI 15,2 mm",
+    "unit": "buah",
+    "price": 154400
+  },
+  {
+    "name": "Besi Beton 8 SPI BJKU 7 mm",
+    "unit": "buah",
+    "price": 37000
+  },
+  {
+    "name": "Besi Beton 10 SPI BJKU 8,7 mm",
+    "unit": "buah",
+    "price": 53000
+  },
+  {
+    "name": "Besi Beton 12 SPI BJKU 10,5 mm",
+    "unit": "buah",
+    "price": 74500
+  },
+  {
+    "name": "Besi Beton 8 MSS BJKU 6,2 mm",
+    "unit": "buah",
+    "price": 32000
+  },
+  {
+    "name": "Besi Beton 10 MSS BJKU 8 mm",
+    "unit": "buah",
+    "price": 47000
+  },
+  {
+    "name": "Besi Beton 12 MSS BJKU 9,5 mm",
+    "unit": "buah",
+    "price": 62000
+  },
+  {
+    "name": "Besi Beton 8 TJ SNI 7,5 mm",
+    "unit": "buah",
+    "price": 43000
+  },
+  {
+    "name": "Besi Beton 10 TJ SNI 9,5 mm",
+    "unit": "buah",
+    "price": 64000
+  },
+  {
+    "name": "Besi Beton 12 TJ SNI 11,5 mm",
+    "unit": "buah",
+    "price": 86000
+  },
+  {
+    "name": "Besi Beton D 10 TJ SNI 9,5 mm",
+    "unit": "buah",
+    "price": 65000
+  },
+  {
+    "name": "Besi Beton D 13 TJ SNI 12,5 mm",
+    "unit": "buah",
+    "price": 105000
+  },
+  {
+    "name": "Besi Beton D 16 TJ SNI 15,5 mm",
+    "unit": "buah",
+    "price": 160000
+  },
+  {
+    "name": "Besi Beton D 19 TJ SNI 18,5 mm",
+    "unit": "buah",
+    "price": 235000
+  },
+  {
+    "name": "Besi Beton 8 IBD SNI 7,8 mm",
+    "unit": "buah",
+    "price": 46000
+  },
+  {
+    "name": "Besi Beton 10 IBD SNI 9,8 mm",
+    "unit": "buah",
+    "price": 66000
+  },
+  {
+    "name": "Besi Beton 12 IBD SNI 11,8 mm",
+    "unit": "buah",
+    "price": 97000
+  },
+  {
+    "name": "Besi Beton D 13 IBD SNI ( Ulir ) 12,8 mm",
+    "unit": "buah",
+    "price": 113000
+  },
+  {
+    "name": "Besi Beton D 16 IBD SNI ( Ulir ) 15,8 mm",
+    "unit": "buah",
+    "price": 167000
+  },
+  {
+    "name": "Besi Beton D 19 IBD SNI ( Ulir ) 18,8 mm",
+    "unit": "buah",
+    "price": 222000
+  },
+  {
+    "name": "Besi Beton 16 TJ SNI ( Polos ) 15,5 mm",
+    "unit": "buah",
+    "price": 153000
+  },
+  {
+    "name": "Seng Gelombang 0.20 mm x 1,8 m x 80 cm",
+    "unit": "lembar",
+    "price": 48000
+  },
+  {
+    "name": "Seng Gelombang 0,25 mm x 180 cm",
+    "unit": "lembar",
+    "price": 62000
+  },
+  {
+    "name": "Seng Gelombang 0,25 mm x 210 cm",
+    "unit": "lembar",
+    "price": 69500
+  },
+  {
+    "name": "Seng Gelombang 0,25 mm x 240 cm",
+    "unit": "lembar",
+    "price": 81500
+  },
+  {
+    "name": "Seng Gelombang 0,25 mm x 300 cm",
+    "unit": "lembar",
+    "price": 101000
+  },
+  {
+    "name": "Seng Gelombang 0,3 mm x 180 cm",
+    "unit": "lembar",
+    "price": 68000
+  },
+  {
+    "name": "Seng Gelombang 0,3 mm x 210 cm",
+    "unit": "lembar",
+    "price": 80000
+  },
+  {
+    "name": "Seng Gelombang 0,3 mm x 240 cm",
+    "unit": "lembar",
+    "price": 90000
+  },
+  {
+    "name": "Seng Gelombang 0,3 mm x 300 cm",
+    "unit": "lembar",
+    "price": 114000
+  },
+  {
+    "name": "Cat Dulux Catylac Interior White",
+    "unit": "buah",
+    "price": 158000
+  },
+  {
+    "name": "Cat Dulux Catylac Interior Cascade",
+    "unit": "buah",
+    "price": 158000
+  },
+  {
+    "name": "Cat Nippon Paint Vinilex Pro White",
+    "unit": "buah",
+    "price": 120000
+  },
+  {
+    "name": "Cat Nippon Paint Vinilex Pro Super White",
+    "unit": "buah",
+    "price": 120000
+  },
+  {
+    "name": "Cat Nippon Paint Vinilex Pro Cream",
+    "unit": "buah",
+    "price": 120000
+  },
+  {
+    "name": "Cat Avian Avitex Super White",
+    "unit": "buah",
+    "price": 137000
+  },
+  {
+    "name": "Cat Avian Avitex Brilliant White",
+    "unit": "buah",
+    "price": 137000
+  },
+  {
+    "name": "Keramik Lantai Platinum 20×20 Galaxy black, brown, cream, grey, white KW- A m2(25/dos)",
+    "unit": "m²",
+    "price": 40000
+  },
+  {
+    "name": "Keramik Lantai Platinum 20×20 Petra cream, terracota KW- A m2(25/dos)",
+    "unit": "m²",
+    "price": 40000
+  },
+  {
+    "name": "Keramik Lantai Platinum 20×20 Roxy black, blue, brown, green, grey, red KW- A m2(25/dos)",
+    "unit": "m²",
+    "price": 40000
+  },
+  {
+    "name": "Keramik Lantai Platinum 20×20 Alpha blue, green KW- A m2(25/dos)",
+    "unit": "m²",
+    "price": 42000
+  },
+  {
+    "name": "Keramik Lantai Platinum 20×20 Track brown, grey KW- A m2(25/dos)",
+    "unit": "m²",
+    "price": 44500
+  },
+  {
+    "name": "Keramik Lantai Platinum 30×30 Jungle red, green, grey, red KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 37000
+  },
+  {
+    "name": "Keramik Lantai Platinum 30×30 Capri brown, grey KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 37500
+  },
+  {
+    "name": "Keramik Lantai Platinum 30×30 Marble brown KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 38000
+  },
+  {
+    "name": "Keramik Lantai Platinum 30×30 Newton brown, green, grey KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 38000
+  },
+  {
+    "name": "Keramik Lantai Platinum 30×30 Mahoni brown, cream KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 39000
+  },
+  {
+    "name": "Keramik Lantai Platinum 30×30 Cargo, brown, grey, dark brown, dark grey KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 46000
+  },
+  {
+    "name": "Keramik Lantai Platinum 30×30 Clarin, bone, brown, grey KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 46000
+  },
+  {
+    "name": "Keramik Lantai Platinum 30×30 Cordon, bone, brown, cream KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 46000
+  },
+  {
+    "name": "Keramik Lantai Platinum 30×30 Bintan, bone, brown, cream KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 47500
+  },
+  {
+    "name": "Keramik Lantai Platinum 50×50 Ecco grey, brown KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 70000
+  },
+  {
+    "name": "Keramik Lantai Platinum 50×50 Gobi cream, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 70000
+  },
+  {
+    "name": "Keramik Lantai Platinum 60×60 Cavalli, cream, white KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Lantai Platinum 60×60 Fredo, cream, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Lantai Platinum 60×60 Fresno, cream, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Lantai Platinum 60×60 Salsa, cream, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Lantai Platinum 60×60 Sicillia, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Lantai Platinum 60×60 Sonata, brown KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Lantai Platinum 60×60 Strata, cream, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Lantai Platinum 60×60 Tequila, cream, white KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Lantai Platinum 60×60 Tosca, cream, white KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Lantai Platinum 60×60 Tudor, cream, white KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Lantai Platinum 60×60 Teakwood, beige, brown, latte KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Lantai Arwana 60×60 Warna Tua 20 x 20 m2",
+    "unit": "m²",
+    "price": 37500
+  },
+  {
+    "name": "Keramik Lantai Arwana 60×60 Warna Muda 20 x 20 m2",
+    "unit": "m²",
+    "price": 35000
+  },
+  {
+    "name": "Keramik Lantai Arwana 60×60 Warna Putih 30 x 30 m2",
+    "unit": "m²",
+    "price": 31500
+  },
+  {
+    "name": "Keramik Lantai Arwana 60×60 Warna Marble 30 x 30 m2",
+    "unit": "m²",
+    "price": 36000
+  },
+  {
+    "name": "Keramik Lantai Arwana 60×60 Warna Fancy 30 x 30 m2",
+    "unit": "m²",
+    "price": 40500
+  },
+  {
+    "name": "Keramik Lantai Arwana 60×60 Warna Putih 40 x 40 m2",
+    "unit": "m²",
+    "price": 37500
+  },
+  {
+    "name": "Keramik Lantai Arwana 60×60 Warna Marble 40 x 40 m2",
+    "unit": "m²",
+    "price": 42500
+  },
+  {
+    "name": "Keramik Dinding Arwana 60×60 Warna Tua 20 x 20 m2",
+    "unit": "m²",
+    "price": 37500
+  },
+  {
+    "name": "Keramik Dinding Arwana 60×60 Warna Muda 20 x 20 m2",
+    "unit": "m²",
+    "price": 35000
+  },
+  {
+    "name": "Keramik Dinding Arwana 60×60 Warna Putih 30 x 30 m2",
+    "unit": "m²",
+    "price": 31500
+  },
+  {
+    "name": "Keramik Dinding Arwana 60×60 Warna Marble 30 x 30 m2",
+    "unit": "m²",
+    "price": 36000
+  },
+  {
+    "name": "Keramik Dinding Arwana 60×60 Warna Fancy 30 x 30 m2",
+    "unit": "m²",
+    "price": 40500
+  },
+  {
+    "name": "Keramik Dinding Arwana 60×60 Warna Putih 40 x 40 m2",
+    "unit": "m²",
+    "price": 37500
+  },
+  {
+    "name": "Keramik Dinding Arwana 60×60 Warna Marble 40 x 40 m2",
+    "unit": "m²",
+    "price": 42500
+  },
+  {
+    "name": "Keramik Dinding Platinum 20×20 60×60 Galaxy black, brown, cream, grey, white KW- A m2(25/dos)",
+    "unit": "m²",
+    "price": 39500
+  },
+  {
+    "name": "Keramik Dinding Platinum 20×20 60×60 Petra cream, terracota KW- A m2(25/dos)",
+    "unit": "m²",
+    "price": 39500
+  },
+  {
+    "name": "Keramik Dinding Platinum 20×20 60×60 A m2(25/dos)",
+    "unit": "m²",
+    "price": 39500
+  },
+  {
+    "name": "Keramik Dinding Platinum 20×20 60×60 Alpha blue, green KW- A m2(25/dos)",
+    "unit": "m²",
+    "price": 42000
+  },
+  {
+    "name": "Keramik Dinding Platinum 20×20 60×60 Track brown, grey KW- A m2(25/dos)",
+    "unit": "m²",
+    "price": 44500
+  },
+  {
+    "name": "Keramik Dinding Platinum 30×30 60×60 Jungle red, green, grey, red KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 36500
+  },
+  {
+    "name": "Keramik Dinding Platinum 30×30 60×60 Capri brown, grey KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 37000
+  },
+  {
+    "name": "Keramik Dinding Platinum 30×30 60×60 Marble brown KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 38000
+  },
+  {
+    "name": "Keramik Dinding Platinum 30×30 60×60 Newton brown, green, grey KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 38000
+  },
+  {
+    "name": "Keramik Dinding Platinum 30×30 60×60 Mahoni brown, cream KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 39000
+  },
+  {
+    "name": "Keramik Dinding Platinum 30×30 60×60 Cargo, brown, grey, dark brown, dark grey KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 46000
+  },
+  {
+    "name": "Keramik Dinding Platinum 30×30 60×60 Clarin, bone, brown, grey KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 46000
+  },
+  {
+    "name": "Keramik Dinding Platinum 30×30 60×60 Cordon, bone, brown, cream KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 46000
+  },
+  {
+    "name": "Keramik Dinding Platinum 30×30 60×60 Bintan, bone, brown, cream KW- A m2(11/dos)",
+    "unit": "m²",
+    "price": 47500
+  },
+  {
+    "name": "Keramik Dinding Platinum 50×50 60×60 Ecco grey, brown KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 70000
+  },
+  {
+    "name": "Keramik Dinding Platinum 50×50 60×60 Gobi cream, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 70000
+  },
+  {
+    "name": "Keramik Dinding Platinum 60×60 60×60 Cavalli, cream, white KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Dinding Platinum 60×60 60×60 Fredo, cream, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Dinding Platinum 60×60 60×60 Fresno, cream, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Dinding Platinum 60×60 60×60 Salsa, cream, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Dinding Platinum 60×60 60×60 Sicillia, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Dinding Platinum 60×60 60×60 Sonata, brown KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Dinding Platinum 60×60 60×60 Strata, cream, grey KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Dinding Platinum 60×60 60×60 Tequila, cream, white KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Dinding Platinum 60×60 60×60 Tosca, cream, white KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Dinding Platinum 60×60 60×60 Tudor, cream, white KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  },
+  {
+    "name": "Keramik Dinding Platinum 60×60 60×60 Teakwood, beige, brown, latte KW- A m2(4/dos)",
+    "unit": "m²",
+    "price": 82000
+  }
+]

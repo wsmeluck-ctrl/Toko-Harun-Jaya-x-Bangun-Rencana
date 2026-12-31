@@ -10,3 +10,4 @@ dev.log
 references/
 .freebuff/
 .env*.local
+/freebuff-sites-build/

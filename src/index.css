@@ -2,13 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
+  /* Kertas proyek: warna #F6F4EE + noise halus dari feTurbulence. */
   body {
     @apply bg-background font-sans text-body antialiased;
+    overflow-x: clip;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   }
 
   h1,
@@ -21,19 +27,152 @@
   :focus-visible {
     @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
   }
+
+  /* Tombol terasa ditekan: turun 1px saat aktif. */
+  button:not(:disabled):active,
+  a[data-press]:active {
+    transform: translateY(1px);
+  }
 }
 
 @layer components {
-  /* Ide visual utama: blueprint dot grid untuk hero */
+  /* Blueprint dot grid untuk hero. */
   .bg-dot-grid {
-    background-image: radial-gradient(circle, #e5e7eb 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(31, 41, 55, 0.22) 1.1px, transparent 1.4px);
     background-size: 20px 20px;
   }
 
-  /* Divider section: stripe diagonal oranye-hitam tipis */
-  .stripe-divider {
-    height: 6px;
-    background-image: repeating-linear-gradient(45deg, #f97316 0 12px, #1f2937 12px 14px);
+  /* Grid garis tipis 24px untuk section kalkulator dan area kertas teknis. */
+  .bg-blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(31, 41, 55, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(31, 41, 55, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Grid blueprint biru pudar untuk latar kanan hero. */
+  .bg-blueprint-blue {
+    background-image:
+      linear-gradient(to right, rgba(59, 130, 246, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Divider section: tick ruler (penggaris). Animasi 150ms saat muncul. */
+  .ruler-divider {
+    height: 12px;
+    border-top: 1px solid #1f2937;
+    background-color: #f6f4ee;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(31, 41, 55, 0.55) 0 1px, transparent 1px 10px),
+      repeating-linear-gradient(90deg, #f97316 0 1px, transparent 1px 50px);
+    background-repeat: repeat-x;
+    background-size: 100% 5px, 100% 10px;
+    background-position: left top, left top;
+    transform-origin: left center;
+    animation: ruler-in 150ms ease-out;
+  }
+
+  /* Nota sebagai struk fisik: tepi atas & bawah berperforasi zigzag. */
+  .nota {
+    position: relative;
+  }
+
+  .nota::before,
+  .nota::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    height: 8px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M0 8 L7 0 L14 8 Z' fill='%23ffffff' stroke='%23D6D3CD' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 14px 8px;
+    background-repeat: repeat-x;
+    pointer-events: none;
+  }
+
+  .nota::before {
+    top: -9px;
+  }
+
+  .nota::after {
+    bottom: -9px;
+    transform: scaleY(-1);
+  }
+
+  /* Motion drafting: garis denah digambar sendiri saat masuk (tanpa library). */
+  .draft-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-line 0.9s ease-out forwards;
+  }
+
+  /* Transisi step seperti kertas digeser. */
+  .step-enter {
+    animation: slide-paper 220ms ease-out;
+  }
+}
+
+/* Mode lapangan: kontras tinggi hitam-putih, font besar, tombol raksasa. */
+body.field-mode {
+  background-image: none !important;
+  background-color: #ffffff !important;
+  filter: grayscale(1) contrast(1.35);
+}
+
+body.field-mode h1,
+body.field-mode h2,
+body.field-mode h3 {
+  font-size: 1.15em;
+}
+
+body.field-mode button,
+body.field-mode a[data-press],
+body.field-mode a[href] {
+  min-height: 56px !important;
+  font-size: 1.05rem !important;
+  border-width: 2px !important;
+}
+
+body.field-mode input,
+body.field-mode summary {
+  min-height: 56px !important;
+  font-size: 1.1rem !important;
+}
+
+body.field-mode input[type='range'] {
+  height: 3.5rem;
+}
+
+body.field-mode .nota {
+  border-width: 2px;
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes slide-paper {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ruler-in {
+  from {
+    transform: scaleX(0.2);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
   }
 }
 
@@ -49,28 +188,208 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .draft-line {
+    stroke-dashoffset: 0;
+  }
 }
 
+/* Berkas cetak tersembunyi di layar. */
+.print-bundle {
+  display: none;
+}
+
+/* Cetak: hanya lembar aktif di dalam .print-bundle yang keluar. */
 @media print {
-  nav,
-  footer,
-  .no-print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    font-size: 11pt;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .print-bundle,
+  .print-bundle * {
+    visibility: visible;
+  }
+
+  body *:not(.print-bundle):not(.print-bundle *):not(:has(.print-bundle)) {
     display: none !important;
   }
 
-  body {
-    background: #fff;
-    font-family: 'Courier New', monospace;
+  .print-bundle {
+    display: block !important;
+    position: static !important;
+  }
+
+  .print-sheet {
+    display: none !important;
+  }
+
+  .print-sheet.print-sheet-aktif {
+    display: block !important;
+    width: 100%;
     color: #000;
   }
 
-  .nota {
-    border: 2px solid black;
-    padding: 20px;
-    box-shadow: none;
+  .print-sheet-baru.print-sheet-aktif {
+    page-break-before: always;
+    break-before: page;
   }
 
-  .nota * {
+  .print-bundle .no-print {
+    display: none !important;
+  }
+
+  .print-sheet * {
     color: #000 !important;
+    box-shadow: none !important;
+  }
+
+  .print-sheet .nota {
+    position: static !important;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border: 2px solid #000 !important;
+    border-radius: 0;
+    padding: 14px !important;
+    background: #fff !important;
+  }
+
+  .print-sheet .nota::before,
+  .print-sheet .nota::after {
+    display: none;
+  }
+
+  .print-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .print-sheet tr,
+  .print-sheet li {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-sheet-label {
+    margin-bottom: 10px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border-bottom: 2px solid #000;
+    padding-bottom: 4px;
+  }
+
+  .print-nota-ekstra {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 9pt;
+  }
+
+  .print-nota-ekstra img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .print-kop {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .print-kop-judul {
+    font-size: 14pt;
+    font-weight: 700;
+  }
+
+  .print-kop-kanan {
+    text-align: right;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 9pt;
+  }
+
+  .print-sheet h2 {
+    font-size: 14pt;
+    margin: 8px 0 4px;
+  }
+
+  .print-mono {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 9.5pt;
+    margin: 3px 0;
+  }
+
+  .print-tabel {
+    margin: 10px 0;
+    font-size: 9pt;
+  }
+
+  .print-tabel th,
+  .print-tabel td {
+    border: 1px solid #000;
+    padding: 4px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .print-checklist {
+    margin: 10px 0;
+    font-size: 10pt;
+    line-height: 1.9;
+  }
+
+  .print-ttd {
+    display: flex;
+    gap: 28px;
+    margin-top: 18px;
+    font-size: 9.5pt;
+  }
+
+  .print-ttd > div {
+    flex: 1;
+  }
+
+  .print-kotak {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    margin: 4px 0;
+  }
+
+  .print-garis {
+    margin-top: 22px;
+    border-bottom: 1px dashed #000;
+    padding-bottom: 2px;
+    font-size: 8.5pt;
+  }
+}
+
+/* Admin: cetak hanya area laporan */
+@media print {
+  .admin-print-hide {
+    display: none !important;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
   }
 }
